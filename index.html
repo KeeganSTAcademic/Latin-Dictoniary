@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap">
 <style>
 /* ===== Latin Site theme v2 (high contrast, Source Sans 3) ===== */
 :root{
@@ -290,20 +290,45 @@ h1{font-family:var(--head);letter-spacing:-.005em}
 .entry .s0 > b:first-child,.focus .fhead b{font-family:var(--head)}
 .hint kbd{border-color:var(--rule2)}
 footer{border-top-width:1.5px}
-/* dark charcoal sidebar: remap the tokens inside it so every child picks up light-on-dark */
-.side,:root[data-theme="light"] .side{
-  color-scheme:dark; background:#202124; border-right:1.5px solid #101113;
-  --bg:#202124; --surface:#2C2D31; --surface2:#3A3B41; --ink:#F4F4F5; --muted:#D6D7DA; --faint:#B9BBC0;
-  --rule:#4A4C53; --rule2:#80838B; --accent:#FF9F8C; --accent-strong:#FFC2B6; --accent-ink:#202124; --accent-soft:#4A2723;
-  --mark:#FFC2B6; --shadow:none;
-}
-.side{color:var(--ink)}
-.side h1,.side .hw{color:var(--ink)}
-.side .results{background:#2C2D31;border-color:#5A5D65}
-.side .results .count{background:#2C2D31}
-.side .search input,.side .mkeys,.side .chip{border-color:#80838B}
-.side .results button[aria-current="true"]{color:var(--ink)}
 /* ===== end Crisp / Garnet ===== */
+
+/* ===== Bear · Oxblood (December 2026): the Latin site's current theme (css/theme.css). Neutral white pages, soft
+   graphite text, an oxblood accent, a white sidebar with a hairline, Lato throughout. Placed last, so it wins. ===== */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F3F4F6; --ink:#2B2D30; --muted:#45484D; --faint:#505358; --rule:#E1E2E5; --rule2:#8F9196;
+  --accent:#8E2A1C; --accent-strong:#6F1812; --accent-ink:#FFFFFF; --accent-soft:#F5E3DE; --tint:#F3F4F6; --sb-bg:#FFFFFF;
+  --mark:#6E3F00; --mark-bg:#FBEACB; --warn:#A1141C; --warn-bg:#FCE1DE;
+  --font:"Lato","Source Sans 3","Source Sans Pro",Arial,sans-serif; --head:"Lato","Source Sans 3",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(20,22,26,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#26292C; --surface:#2E3235; --surface2:#3A3E42; --ink:#E6E6E6; --muted:#C8CBCF; --faint:#BABDC1; --rule:#44494D; --rule2:#7D8287;
+    --accent:#E8A08F; --accent-strong:#F2B8AA; --accent-ink:#1F1410; --accent-soft:#3D2620; --tint:#33373A; --sb-bg:#2E3235;
+    --mark:#F6C26B; --mark-bg:#382A12; --warn:#FF9B94; --warn-bg:#3F1715; --shadow:0 1px 2px rgba(0,0,0,.3)}
+}
+:root[data-theme="dark"]{
+  --bg:#26292C; --surface:#2E3235; --surface2:#3A3E42; --ink:#E6E6E6; --muted:#C8CBCF; --faint:#BABDC1; --rule:#44494D; --rule2:#7D8287;
+  --accent:#E8A08F; --accent-strong:#F2B8AA; --accent-ink:#1F1410; --accent-soft:#3D2620; --tint:#33373A; --sb-bg:#2E3235;
+  --mark:#F6C26B; --mark-bg:#382A12; --warn:#FF9B94; --warn-bg:#3F1715; --shadow:0 1px 2px rgba(0,0,0,.3)}
+:root body,:root :is(button,input,select,textarea){font-family:var(--font)}
+h1{font-family:var(--head);font-weight:900;letter-spacing:-.01em}
+.entry .s0 > b:first-child,.focus .fhead b{font-family:var(--head)}
+/* hairlines, one radius, tinted "on" buttons, as on the site */
+.side{background:var(--sb-bg);border-right:1px solid var(--rule);color:var(--ink)}
+.results,.mkeys,.seg,.search input{border-width:1px;border-color:var(--rule)}
+.results,article,.search input{border-radius:10px}
+.results .count{border-bottom-width:1px}
+.chip{border-color:var(--rule);border-radius:6px}
+.seg .chip,.mkeys button{border-left-color:var(--rule)}
+.hint kbd{border-color:var(--rule)}
+footer{border-top-width:1px}
+.app > article .tools{border-bottom:1px solid var(--rule)}
+.search input:focus{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.results button[aria-current="true"]{background:var(--accent-soft);color:var(--accent-strong);box-shadow:inset 3px 0 0 var(--accent);border-left:0}
+.formnote{background:var(--tint);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px}
+/* ===== end Bear · Oxblood ===== */
 </style>
 
 <div class="app">
